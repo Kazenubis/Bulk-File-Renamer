@@ -1,0 +1,145 @@
+/* Shared design system for the batch-02+ Flask utility GUIs.
+   Dark dev-tool aesthetic; palette borrowed from the validated
+   colorblind-safe dataviz categorical set (blue/violet duo as accents,
+   same hues reused for any charts so UI and data stay visually unified). */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --surface-raised: #232322;
+  --ink: #ffffff;
+  --ink-secondary: #c3c2b7;
+  --ink-muted: #898781;
+  --border: rgba(255,255,255,0.10);
+  --accent: #3987e5;      /* blue — primary actions */
+  --accent-2: #9085e9;    /* violet — secondary accent */
+  --good: #0ca30c;
+  --warning: #fab219;
+  --critical: #e66767;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 0.4rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: var(--ink-secondary);
+  margin: 0 0 2rem;
+  max-width: 60ch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+}
+
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+  width: 100%;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 0.6rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+}
+
+input:focus, select:focus, textarea:focus, button:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field { margin-bottom: 1rem; }
+
+button, .btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.3rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+button:hover, .btn:hover { background: #4f97ea; }
+button.secondary { background: var(--surface-raised); border: 1px solid var(--border); color: var(--ink); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { text-align: left; color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.72rem;
+     text-transform: uppercase; letter-spacing: 0.04em; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
+td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); }
+td.mono, .mono { font-family: var(--font-mono); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: var(--font-mono); font-size: 0.75rem;
+  padding: 0.2rem 0.55rem; border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.badge.good { color: var(--good); border-color: rgba(12,163,12,0.4); }
+.badge.warning { color: var(--warning); border-color: rgba(250,178,25,0.4); }
+.badge.critical { color: var(--critical); border-color: rgba(230,103,103,0.4); }
+
+.empty-state {
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+}
+
+a { color: var(--accent); }
+
+.hint { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.4rem; }

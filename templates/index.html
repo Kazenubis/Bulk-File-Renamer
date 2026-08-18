@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bulk File Renamer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">Local file utility</p>
+    <h1>Bulk File Renamer</h1>
+    <p class="subtitle">Rename every file in a folder with a regex find/replace. Always preview the plan first — renaming only happens on a separate, explicit "Apply" click.</p>
+
+    <div class="card">
+      <h2>Plan a rename</h2>
+      <form method="post">
+        <div class="field">
+          <label for="folder">Folder path</label>
+          <input type="text" id="folder" name="folder" value="{{ folder }}" placeholder="/home/you/Photos" required>
+        </div>
+        <div class="field">
+          <label for="pattern">Find (regex)</label>
+          <input type="text" id="pattern" name="pattern" value="{{ pattern }}" placeholder="^IMG_" required>
+        </div>
+        <div class="field">
+          <label for="replacement">Replace with</label>
+          <input type="text" id="replacement" name="replacement" value="{{ replacement }}" placeholder="vacation_">
+        </div>
+        <div class="field">
+          <label><input type="checkbox" name="use_regex" {{ "checked" if use_regex else "" }} style="width:auto; margin-right:0.4rem;">Treat as regex (supports \1 backreferences)</label>
+        </div>
+        <button type="submit" name="action" value="preview">Preview</button>
+      </form>
+      {% if error %}<p class="hint" style="color: var(--critical);">{{ error }}</p>{% endif %}
+    </div>
+
+    {% if applied_summary %}
+    <div class="card">
+      <h2>Applied</h2>
+      <p><span class="badge good">{{ applied_summary.renamed }} file(s) renamed</span></p>
+      {% for err in applied_summary.errors %}
+        <p class="hint" style="color: var(--critical);">{{ err.old_name }}: {{ err.reason }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if plan is not none %}
+    <div class="card">
+      <h2>Plan</h2>
+      {% set changed = plan | selectattr("status", "ne", "unchanged") | list %}
+      {% set ok = changed | selectattr("status", "equalto", "ok") | list %}
+      {% if changed %}
+        <p class="subtitle" style="margin-bottom:1rem;">
+          <span class="badge good">{{ ok|length }} ready to rename</span>
+          {% if changed|length > ok|length %}
+          &nbsp;<span class="badge critical">{{ changed|length - ok|length }} blocked</span>
+          {% endif %}
+        </p>
+        <table>
+          <tr><th>Current name</th><th></th><th>New name</th><th>Status</th></tr>
+          {% for entry in changed %}
+          <tr>
+            <td class="mono">{{ entry.old_name }}</td>
+            <td>&rarr;</td>
+            <td class="mono">{{ entry.new_name or "—" }}</td>
+            <td>
+              {% if entry.status == "ok" %}<span class="badge good">ok</span>
+              {% else %}<span class="badge critical" title="{{ entry.reason }}">{{ entry.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% if ok %}
+        <form method="post" style="margin-top:1.25rem;">
+          <input type="hidden" name="folder" value="{{ folder }}">
+          <input type="hidden" name="pattern" value="{{ pattern }}">
+          <input type="hidden" name="replacement" value="{{ replacement }}">
+          <input type="hidden" name="use_regex" value="{{ 'on' if use_regex else 'off' }}">
+          <button type="submit" name="action" value="apply">Apply {{ ok|length }} rename(s)</button>
+        </form>
+        {% endif %}
+      {% else %}
+        <p class="empty-state">Nothing matches this pattern — no files would be renamed.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
